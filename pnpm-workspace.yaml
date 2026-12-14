@@ -15,8 +15,17 @@ minimumReleaseAgeExclude:
 #
 # style-dictionary 5.7.1 reads glob through @bundled-es-modules/glob 13.0.6, which asks for glob 13.
 # GHSA-3g3m-2fjr-6pw4 is fixed in glob 14.0.2, GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g in glob
-# 14.0.6, and GHSA-g3hv-75wg-m249 in minimatch 11.0.1, which glob 14 brings with it. An override reaches this workspace only, not an app that installs the package.
-# Remove this once style-dictionary or @bundled-es-modules/glob asks for glob 14.
+# 14.0.6, and GHSA-g3hv-75wg-m249 in minimatch 11.0.1, which glob 14 brings with it. Remove this
+# once style-dictionary or @bundled-es-modules/glob asks for glob 14.
+#
+# svg2vectordrawable 2.9.1 reads css-what through svgo 2 and css-select 4, which asks for css-what 6.
+# GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff are fixed in css-what 8.1.0 only.
+# css-select 4 uses parse and SelectorType, which 8.1.0 keeps as they were, and requires the ES
+# module that 8 is, which Node.js 22.12 loads. Remove this once svg2vectordrawable moves to a svgo
+# that asks for css-what 8.
+#
+# An override reaches this workspace only, not an app that installs the package.
 overrides:
   '@stylistic/stylelint-plugin>postcss-selector-parser': ^7.1.6
   '@bundled-es-modules/glob>glob': ^14.0.6
+  'css-select@4>css-what': ^8.1.0
