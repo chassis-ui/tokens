@@ -14,9 +14,9 @@ minimumReleaseAgeExclude:
 # Bootstrap config takes a plugin that asks for 7.
 #
 # style-dictionary 5.7.1 reads glob through @bundled-es-modules/glob 13.0.6, which asks for glob 13.
-# GHSA-3g3m-2fjr-6pw4 is fixed in glob 14.0.2 and GHSA-g3hv-75wg-m249 in minimatch 11.0.1, which glob
-# 14 brings with it. An override reaches this workspace only, not an app that installs the package.
+# GHSA-3g3m-2fjr-6pw4 is fixed in glob 14.0.2, GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g in glob
+# 14.0.6, and GHSA-g3hv-75wg-m249 in minimatch 11.0.1, which glob 14 brings with it. An override reaches this workspace only, not an app that installs the package.
 # Remove this once style-dictionary or @bundled-es-modules/glob asks for glob 14.
 overrides:
   '@stylistic/stylelint-plugin>postcss-selector-parser': ^7.1.6
-  '@bundled-es-modules/glob>glob': ^14.0.2
+  '@bundled-es-modules/glob>glob': ^14.0.6
