@@ -31,7 +31,7 @@
     "postcss": "^8.5.34",
     "postcss-prefix-custom-properties": "^0.1.0",
     "rehype-autolink-headings": "^7.1.0",
-    "sass": "^1.109.0",
+    "sass": "^2.1.0",
     "typescript": "^6.0.3",
     "vanilla-calendar-pro": "^3.4.2"
   }
